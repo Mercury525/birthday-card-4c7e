@@ -10,6 +10,31 @@
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script defer src="card.js"></script>
+  <style>
+    .ragdoll-note{margin-top:1rem;padding:.25rem .85rem;border:1px solid #d79ba876;border-radius:.75rem;background:#fff1e811;color:#fff2dc}
+    .ragdoll-note summary{display:flex;align-items:center;justify-content:center;gap:.75rem;cursor:pointer;min-height:4.8rem;list-style:none;touch-action:manipulation;font-weight:700}
+    .ragdoll-note summary::-webkit-details-marker{display:none}
+    .ragdoll-note summary:focus-visible{outline:3px solid #f6a6b7;outline-offset:2px;border-radius:.5rem}
+    .ragdoll-note p{margin:.25rem 0 .85rem;color:#ffe4ec;line-height:1.65}
+    .ragdoll-note[open] p{animation:arrive .3s ease both}
+    .ragdoll{position:relative;display:block;width:4.45rem;height:4.22rem;flex:0 0 4.45rem;filter:drop-shadow(0 .2rem .35rem #1c102366)}
+    .ragdoll i{position:absolute;display:block}
+    .ragdoll .ear{top:.38rem;width:1.15rem;height:1.45rem;background:#61424d;border-radius:65% 35% 50% 43%;transform:rotate(-23deg)}
+    .ragdoll .ear::after{content:"";position:absolute;inset:.26rem .25rem .37rem;background:#d8a09d;border-radius:inherit}
+    .ragdoll .ear-left{left:.71rem}
+    .ragdoll .ear-right{right:.71rem;transform:rotate(23deg) scaleX(-1)}
+    .ragdoll .cat-face{inset:.95rem .56rem .52rem;border-radius:50% 50% 43% 43%;background:radial-gradient(ellipse at 50% 88%,#fff1df 0 37%,transparent 38%),radial-gradient(ellipse at 25% 38%,#8a6067 0 17%,transparent 48%),radial-gradient(ellipse at 75% 38%,#8a6067 0 17%,transparent 48%),#f1dec7}
+    .ragdoll .eye{top:2.02rem;width:.62rem;height:.46rem;background:radial-gradient(circle at 28% 26%,#f5fbff 0 13%,transparent 15%),radial-gradient(ellipse at center,#1e374d 0 22%,#63bcf3 28% 60%,#376886 79%);border:1px solid #513c50;border-radius:54% 48%;z-index:1}
+    .ragdoll .eye-left{left:1.16rem}
+    .ragdoll .eye-right{right:1.16rem}
+    .ragdoll .nose{left:calc(50% - .19rem);top:2.58rem;border-radius:43% 43% 65% 65%;width:.38rem;height:.25rem;background:#a76476}
+    .ragdoll .nose::after{content:"ω";position:absolute;left:-.1rem;top:.05rem;color:#704351;font:700 .58rem/1 system-ui,sans-serif}
+    .ragdoll .paw{background:#ead2bb;border-radius:59%;width:1.08rem;height:.67rem;top:3.24rem;box-shadow:inset 0 -.13rem #c8949b44}
+    .ragdoll .paw-left{left:.9rem}
+    .ragdoll .paw-right{right:.9rem}
+    .ragdoll-note[open] .ragdoll{animation:ragdoll-hop .48s ease}
+    @keyframes ragdoll-hop{0%,100%{transform:translateY(0)}42%{transform:translateY(-.4rem) rotate(-7deg)}}
+  </style>
 </head>
 <body>
  <main class="scene" data-step="envelope">
@@ -63,6 +88,13 @@
      </div>
      <p class="signature" id="signature">爱你的人</p>
     </article>
+    <details class="ragdoll-note" id="ragdoll-note">
+     <summary>
+      <span class="ragdoll" aria-hidden="true"><i class="ear ear-left"></i><i class="ear ear-right"></i><i class="cat-face"></i><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="nose"></i><i class="paw paw-left"></i><i class="paw paw-right"></i></span>
+      <span>点点布偶猫</span>
+     </summary>
+     <p>喵，送你一个软乎乎的生日抱抱。今天的快乐已经送到，明天还有加更。🐾</p>
+    </details>
     <button id="show-album" class="pill album-entry" type="button" hidden>翻开照片小册 <span aria-hidden="true">✧</span></button>
     <div class="final-actions">
      <button id="revisit" class="replay" type="button">回看三颗星</button>
